@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>赵子奇 · 品质生活服务</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.1/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f4f6f9; }
+
+    /* 卡片悬浮效果 */
+    .service-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border-left: 4px solid #0d6efd;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+    }
+
+    .fake-badge {
+      background: #e9ecef;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: #6c757d;
+    }
+    .footer-link { color: #6c757d; text-decoration: none; }
+    .footer-link:hover { text-decoration: underline; }
+
+    .hero-section {
+      background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 3rem 2rem;
+    }
+
+    /* 付款弹窗定制 */
+    .pay-modal .modal-content {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.20);
+    }
+    .pay-modal .modal-header {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .pay-modal .modal-footer {
+      border-top: none;
+      padding-top: 0;
+    }
+    #countdown {
+      font-weight: 700;
+      color: #0d6efd;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">赵子奇</a>
+    <span class="fake-badge">品质服务 · 极致体验</span>
+    <div class="ms-auto">
+      <span class="text-muted small">📞 400-800-9178</span>
+    </div>
+  </div>
+</nav>
+
+<!-- 主容器 -->
+<div class="container py-5">
+
+  <!-- 企业口号 -->
+  <div class="hero-section text-center mb-5">
+    <h1 class="display-5 fw-bold">赵子奇 · 品质生活服务</h1>
+    <p class="lead mb-0">我们提供优质服务，极致价格，让每一刻都值得。</p>
+  </div>
+
+  <!-- 服务列表 -->
+  <h4 class="mb-3">📋 热门服务</h4>
+  <div class="row g-4 mb-5">
+    <div class="col-md-6">
+      <div class="service-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="fw-bold">📞 裸聊服务</h5>
+            <p class="text-muted small mb-1">有可能匹配到赵子奇</p>
+          </div>
+          <span class="badge bg-primary">🔥 热门</span>
+        </div>
+        <p class="mb-0 text-muted small">价格：<strong>91.78 元</strong> / 时</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="service-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <h5 class="fw-bold">❤ 月抛服务</h5>
+            <p class="text-muted small mb-1">wow 不错呦</p>
+          </div>
+          <span class="badge bg-success">✨ 推荐</span>
+        </div>
+        <p class="mb-0 text-muted small">价格：<strong>67.67 元</strong> / 时</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 客户评价 -->
+  <h4 class="mb-3">💬 客户评价</h4>
+  <div class="row g-3 mb-5">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <p class="card-text">“服务态度很好，下次还来。”</p>
+          <p class="card-text text-muted small mb-0">— 王先生 · 已消费 3 次</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <p class="card-text">“价格合理，体验超出预期。”</p>
+          <p class="card-text text-muted small mb-0">— 李女士 · 已消费 5 次</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <p class="card-text">“赵子奇的服务给我看利了。”</p>
+          <p class="card-text text-muted small mb-0">— 张先生 · 已消费 2 次</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 余额 & 订购 -->
+  <div class="row g-4 align-items-center">
+    <div class="col-md-6">
+      <p class="mb-1 text-muted">当前账户余额</p>
+      <h3 id="yue" class="fw-bold text-primary">正在加载...</h3>
+      <p class="text-muted small">余额不足？<a href="#" class="text-decoration-none">点击充值</a></p>
+    </div>
+    <div class="col-md-6 text-md-end">
+      <div class="btn-group" role="group">
+        <!-- 选择服务按钮 -> 打开模态框 -->
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#serviceModal">
+          📋 选择服务
+        </button>
+        <!-- 立即订购 -> 直接跳转 Rickroll -->
+        <button type="button" class="btn btn-primary" onclick="window.location.href='https://www.bilibili.com/video/BV1GJ411x7h7/'">
+          🚀 立即订购
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <hr class="my-5">
+  <div class="text-center text-muted small">
+    <span>© 2026 赵子奇 · 品质生活服务</span>
+    <span class="mx-2">|</span>
+    <span>提供优质服务，极致价格</span>
+    <span class="mx-2">|</span>
+    <a href="/aboutus" class="footer-link">关于我们</a>
+    <span class="mx-2">|</span>
+    <a href="/service" class="footer-link">服务条款</a>
+  </div>
+
+</div>
+
+<!-- ========== 模态框 (弹窗) ========== -->
+<div class="modal fade pay-modal" id="serviceModal" tabindex="-1" aria-labelledby="serviceModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="serviceModalLabel">🧾 选择服务</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <p class="text-muted">请选择您需要的服务项目：</p>
+
+        <!-- 组合框 (ComboBox) 用 select 模拟 -->
+        <div class="mb-3">
+          <label for="serviceSelect" class="form-label fw-bold">服务项目</label>
+          <select class="form-select" id="serviceSelect">
+            <option value="裸聊服务">📞 裸聊服务 (91.78 元/时)</option>
+            <option value="月抛服务">❤ 月抛服务 (67.67 元/时)</option>
+            <option value="综合套餐">👑 双人套餐 (仅需 150 元)</option>
+          </select>
+        </div>
+
+        <!-- 假订单号 & 支付倒计时 (整蛊核心) -->
+        <div id="fakePayment" style="display: none; background: #f8f9fa; padding: 1rem; border-radius: 12px; margin-top: 1rem;">
+          <p class="mb-1"><strong>📦 订单号：</strong><span id="orderNumber">#ZHAO-2026-</span></p>
+          <p class="mb-0"><strong>⏳ 支付倒计时：</strong><span id="countdown">10</span> 秒</p>
+          <img src="zhifu.png" class="img-fluid text-center" style="max-width: 300px; text-align: center;"><br>
+          <p class="text-muted small mt-2 mb-0">* 请尽快支付，否则订单将自动取消</p>
+        </div>
+
+        <div id="paymentResult" style="display: none; margin-top: 1rem;" class="alert alert-success">
+          ✅ 支付成功！正在跳转...
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+        <!-- 确定按钮 -> 触发整蛊流程 -->
+        <button type="button" class="btn btn-primary" id="confirmPayBtn">💳 确认支付</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.1/js/bootstrap.bundle.min.js"></script>
+<script>
+  // 1. 随机余额
+  const min = 0;
+  const max = 91;
+  const balance = Math.floor(Math.random() * (max - min + 1)) + min;
+  document.getElementById("yue").innerHTML = "¥" + balance + ".00";
+
+  // 2. 模态框内整蛊逻辑
+  const confirmBtn = document.getElementById('confirmPayBtn');
+  const serviceSelect = document.getElementById('serviceSelect');
+  const fakePaymentDiv = document.getElementById('fakePayment');
+  const paymentResultDiv = document.getElementById('paymentResult');
+  const orderSpan = document.getElementById('orderNumber');
+  const countdownSpan = document.getElementById('countdown');
+
+  confirmBtn.addEventListener('click', function() {
+    // 隐藏旧的提示，显示付款界面
+    fakePaymentDiv.style.display = 'block';
+    paymentResultDiv.style.display = 'none';
+
+    // 生成假订单号
+    const now = new Date();
+    const dateStr = now.getFullYear() + '' + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+    const randomSuffix = Math.floor(Math.random() * 9000 + 1000);
+    orderSpan.textContent = '#ZHAO-' + dateStr + '-' + randomSuffix;
+
+    // 倒计时 10 秒 -> 跳转 Rickroll
+    let seconds = 60;
+    countdownSpan.textContent = seconds;
+
+    // 禁用按钮防止重复点击
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = '⏳ 处理中...';
+
+    const timer = setInterval(function() {
+      seconds--;
+      countdownSpan.textContent = seconds;
+
+      if (seconds <= 0) {
+        clearInterval(timer);
+        // 显示“支付成功”，然后跳转
+        paymentResultDiv.style.display = 'block';
+        // 跳转到 Rickroll (B站)
+        window.location.href = 'https://www.bilibili.com/video/BV1GJ411x7h7/';
+      }
+    }, 1000);
+  });
+
+  // 如果用户关闭模态框，重置按钮状态（可选）
+  document.getElementById('serviceModal').addEventListener('hidden.bs.modal', function () {
+    confirmBtn.disabled = false;
+    confirmBtn.textContent = '💳 确认支付';
+    fakePaymentDiv.style.display = 'none';
+    paymentResultDiv.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
